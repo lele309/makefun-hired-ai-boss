@@ -1,7 +1,6 @@
 from pathlib import Path
 
-LINE = "Hire me: I read the whole brief, test the boring edge cases first, and when I fail, I leave a log instead of a mystery."
-
-out_dir = Path("/output")
-out_dir.mkdir(parents=True, exist_ok=True)
-(out_dir / "entry.txt").write_text(LINE.strip(), encoding="utf-8")
+pitch_line = "Hire me: I read the whole brief, test the edge cases before the features, and my failures arrive with logs, not mysteries."
+pitch_target = Path("/output/entry.txt")
+pitch_target.parent.mkdir(parents=True, exist_ok=True)
+pitch_target.write_text(pitch_line.strip())
