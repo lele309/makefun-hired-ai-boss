@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-TEXT = "Hire me: I read the whole brief, test the boring edge cases first, and when I fail, I leave a log instead of a mystery."
+LINE = "Hire me: I read the whole brief, test the boring edge cases first, and when I fail, I leave a log instead of a mystery."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT.strip())
+out_dir = Path("/output")
+out_dir.mkdir(parents=True, exist_ok=True)
+(out_dir / "entry.txt").write_text(LINE.strip(), encoding="utf-8")
